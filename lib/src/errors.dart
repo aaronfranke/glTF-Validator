@@ -485,6 +485,12 @@ class SemanticError extends IssueType {
       (args) => 'Prefer JSON Objects for extras.',
       Severity.Information);
 
+  static final SemanticError sharesNodeWith = SemanticError._(
+      'SHARES_NODE_WITH',
+      (args) => '${args[0]} should be on its own glTF node, '
+          'instead of sharing a glTF node with ${args[1]}.',
+      Severity.Warning);
+
   static final SemanticError extraProperty = SemanticError._(
       'EXTRA_PROPERTY',
       (args) => 'This property should not be defined as it will not be used.',
@@ -559,6 +565,24 @@ class SemanticError extends IssueType {
           (args) => 'Thickness texture has no effect when the thickness '
               'minimum is equal to the thickness maximum.',
           Severity.Information);
+
+  static final SemanticError omiColliderInvalidCapsuleHeight = SemanticError._(
+      'OMI_COLLIDER_INVALID_CAPSULE_HEIGHT',
+      (args) => 'The capsule height must be at least twice the radius.',
+      Severity.Error);
+
+  static final SemanticError omiColliderInvalidMesh = SemanticError._(
+      'OMI_COLLIDER_INVALID_MESH',
+      (args) => 'Collider meshes must contain at least one triangle and '
+          'use only triangle primitive modes.',
+      Severity.Error);
+
+  static final SemanticError omiColliderTrimeshTrigger = SemanticError._(
+      'OMI_COLLIDER_TRIMESH_TRIGGER',
+      (args) => 'This collider is both a trimesh and a trigger. This '
+          'is valid but not recommended since trimeshes do not have an '
+          'interior volume and the trigger may not work as expected.',
+      Severity.Information);
 
   SemanticError._(String type, ErrorFunction message,
       [Severity severity = Severity.Error])
